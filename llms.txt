@@ -1,36 +1,57 @@
 # Mindra
 
-Mindra e uma plataforma SaaS para consultores SST, RH e gestores que precisam implementar a NR-1 (Norma Regulamentadora de Riscos Psicossociais) em empresas brasileiras.
+> Software brasileiro para avaliar riscos psicossociais do trabalho e organizar o que a NR-1 (Disposições Gerais e Gerenciamento de Riscos Ocupacionais) pede. Usado por consultorias de SST e equipes de RH.
 
-## O que fazemos
+## O que faz
 
-- Gestao de riscos psicossociais conforme NR-1
-- Questionarios e avaliacoes para colaboradores (DISC, MFP e personalizados)
-- Laudos automaticos e relatorios gerenciais em PDF
-- CRM de leads e propostas comerciais para consultores SST
-- Campanhas de saude mental e bem-estar corporativo
-- Plataforma multi-empresa para consultores com varios clientes
+- Envia questionários HSE, COPSOQ ou PROART por link e calcula o resultado por dimensão, setor, cargo e GHE
+- Aplica matriz de probabilidade e severidade e sugere medidas para o plano de ação
+- Exporta relatório em PDF para anexar ao PGR
+- Tem pesquisa de clima, eNPS, canal de denúncias, treinamentos, DISC, CRM e propostas
 
-## Para quem
+## O que não faz
 
-- Consultores de SST (Seguranca e Saude no Trabalho)
-- Profissionais de RH corporativo
-- Gestores de pessoas em empresas com 20+ colaboradores obrigados pela NR-1
+- Não assina avaliação técnica. A assinatura é do profissional designado pela empresa
+- Não substitui o PGR nem a avaliação ergonômica preliminar
+- No módulo NR-01, a resposta fica ligada ao cadastro do colaborador no banco de dados, com acesso restrito
 
-## Planos
+## Preço
 
-- Essencial: R$400/mes (ate 1.000 colaboradores)
-- Profissional: R$350/mes cobrado semestralmente
-- Anual: R$300/mes cobrado anualmente
+- Essencial: R$ 400 por mês, cobrança mensal
+- Profissional: R$ 350 por mês, cobrança semestral
+- Anual: R$ 300 por mês, cobrança anual
+- Até 1.000 vidas somando todas as empresas. R$ 0,35 por vida adicional
+
+## Páginas
+
+- [Software NR-1](https://sejamindra.com.br/software-nr-1/): o que o sistema faz e quando não vale a pena
+- [Para consultorias de SST](https://sejamindra.com.br/para-consultorias-sst/): várias empresas em uma conta
+- [Para empresas](https://sejamindra.com.br/empresas): avaliação por setor e demonstração
+
+## Guias
+
+- [A NR-1 obriga a ter canal de denúncias? Quem precisa e o que ele deve ter](https://sejamindra.com.br/blog/posts/canal-de-denuncias-nr-1-obrigatorio/): É obrigatório para empresa com CIPA, pela Lei 14.457/2022 e pela própria NR-1. Veja o que o procedimento precisa ter e como fazer sem comprar nada caro.
+- [Certificado Empresa Promotora da Saúde Mental: como conseguir e o que tem a ver com a NR-1](https://sejamindra.com.br/blog/posts/certificado-empresa-promotora-saude-mental/): Quem concede é o governo federal, pela Lei 14.831/2024. Veja o que a lei pede, por que selo privado é outra coisa e como se preparar com a NR-1.
+- [Como implementar a NR-1 psicossocial na empresa: o que é do RH, do SST e da diretoria](https://sejamindra.com.br/blog/posts/como-implementar-nr-1-rh-passo-a-passo/): Sete passos para implantar a NR-1 psicossocial, com quem faz cada um: RH, segurança do trabalho, contador e diretoria. Inclui o que preparar antes.
+- [Quais documentos da NR-1 a fiscalização pode pedir: lista para conferir](https://sejamindra.com.br/blog/posts/documentos-nr-1-fiscalizacao/): Inventário, plano de ação, critérios, AEP e provas de participação. Uma lista de conferência baseada nas respostas do Ministério do Trabalho.
+- [Glossário da NR-1: GRO, PGR, AEP, AET, DRPS, FRPRT e outras siglas](https://sejamindra.com.br/blog/posts/glossario-nr-1/): O significado de cada sigla que aparece em propostas, relatórios e na própria norma, em uma ou duas frases, e quais delas o mercado inventou.
+- [Laudo psicossocial da NR-1: é obrigatório? O que entregar no lugar](https://sejamindra.com.br/blog/posts/laudo-psicossocial-nr-1/): A NR-1 não pede um laudo com esse nome. Veja o que ela exige, quem assina e quais partes conferir antes de pagar por um laudo psicossocial.
+- [Como colocar riscos psicossociais no PGR, com um inventário preenchido de exemplo](https://sejamindra.com.br/blog/posts/mapeamento-riscos-psicossociais-pgr/): Do aviso aos trabalhadores até a linha no inventário e a ação com prazo. Inclui um exemplo fictício preenchido campo a campo, conforme a NR-1.
+- [A NR-1 foi suspensa ou adiada? O que o STF decidiu e o que vale até março de 2027](https://sejamindra.com.br/blog/posts/multa-nr-1-stf-suspensao/): O STF prorrogou a suspensão das multas em 18/12/2026. A obrigação segue de pé. Veja o que pode e o que não pode acontecer com a empresa nesse período.
+- [NR-1 na pequena empresa: o que fazer se você tem 5, 15 ou 40 funcionários](https://sejamindra.com.br/blog/posts/nr-1-pequena-empresa-mei-aep/): ME e EPP podem ser dispensadas do PGR, mas não da avaliação ergonômica com riscos psicossociais. Veja como fazer sem contratar projeto grande.
+- [NR-1 e riscos psicossociais: o que mudou, quem precisa fazer e por onde começar](https://sejamindra.com.br/blog/posts/nr1-o-que-e-guia-completo/): A regra vale desde 26 de maio de 2026. Veja quem precisa cumprir, o que tem de existir no papel e o que o STF suspendeu até março de 2027.
+- [Pesquisa de clima serve para a NR-1?](https://sejamindra.com.br/blog/posts/pesquisa-de-clima-serve-para-nr-1/): Ajuda a escolher onde olhar, mas não substitui a avaliação de riscos. Veja o que muda entre as duas e como aproveitar a pesquisa que você já faz.
+- [Planilha de inventário e plano de ação de riscos psicossociais para baixar grátis](https://sejamindra.com.br/blog/posts/planilha-inventario-riscos-psicossociais/): Modelo em Excel com inventário, plano de ação, critérios e os 13 fatores do guia do MTE. Baixe sem cadastro e veja como preencher cada aba.
+- [Plano de ação para riscos psicossociais: 8 exemplos que mexem no trabalho](https://sejamindra.com.br/blog/posts/plano-de-acao-riscos-psicossociais-exemplos/): Exemplos de medidas por fator de risco, com responsável, prazo e forma de conferir. Mais o que costuma dar errado em planos feitos só de palestra.
+- [Palestra, ginástica laboral e app de terapia contam para a NR-1?](https://sejamindra.com.br/blog/posts/programa-de-bem-estar-nr-1/): Podem entrar no plano de ação como apoio, sem substituir a mudança no trabalho. Veja onde cada benefício ajuda e o que deixa sem resolver.
+- [Proposta comercial de NR-1: o que três editais públicos pediram e quanto previram pagar](https://sejamindra.com.br/blog/posts/proposta-comercial-nr-1-consultoria/): Escopo, entregáveis, prazo e valores de contratações públicas de 2026, para o consultor montar a própria proposta de riscos psicossociais.
+- [Quanto custa a avaliação de riscos psicossociais da NR-1 em 2026](https://sejamindra.com.br/blog/posts/quanto-custa-avaliacao-riscos-psicossociais/): Preços publicados por clínica de SST e por plataformas, com a conta para 10, 40 e 300 funcionários, e o que perguntar antes de comparar propostas.
+- [Quem pode fazer e assinar a avaliação de riscos psicossociais da NR-1?](https://sejamindra.com.br/blog/posts/quem-pode-fazer-avaliacao-riscos-psicossociais/): Precisa ser psicólogo, engenheiro ou médico? A NR-1 não reserva a avaliação a uma profissão. Veja o que o MTE respondeu e como escolher bem.
+- [Questionário da NR-1 é obrigatório? Quando usar e quando escolher outro caminho](https://sejamindra.com.br/blog/posts/questionario-nr-1-e-obrigatorio/): O Ministério do Trabalho respondeu que não. Veja quando o questionário ajuda, quantas pessoas precisa ter no setor e o que fazer com o resultado.
+- [Riscos psicossociais vão no eSocial, no ASO e no PCMSO?](https://sejamindra.com.br/blog/posts/riscos-psicossociais-esocial-aso-pcmso/): No S-2240 não há código para eles. No ASO, só quando o médico previu controle no PCMSO. Veja o que vai em cada documento, com a fonte oficial.
+- [Os 13 riscos psicossociais do guia do MTE, com exemplos do dia a dia](https://sejamindra.com.br/blog/posts/riscos-psicossociais-exemplos/): Lista dos 13 fatores do guia do Ministério do Trabalho, com uma cena de cada e a pergunta que ajuda a descobrir se ele existe na sua empresa.
 
 ## Contato
 
-- Site: https://sejamindra.com.br
-- Plataforma: https://app.sejamindra.com.br
-- Contratacao: https://app.sejamindra.com.br/contratar
 - WhatsApp: +55 43 99685-0251
-
-## Blog
-
-Artigos sobre NR-1, saude mental no trabalho e gestao de riscos psicossociais:
-https://sejamindra.com.br/blog/
+- Site: https://sejamindra.com.br/

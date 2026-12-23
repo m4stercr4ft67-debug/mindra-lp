@@ -3,12 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ title }} | Blog Mindra</title>
+<title>{{ tituloSeo or title }} | Mindra</title>
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
 <meta name="description" content="{{ description or site.description }}">
-<meta property="og:title" content="{{ title }} | Mindra">
+<meta property="og:title" content="{{ tituloSeo or title }}">
+<meta name="twitter:title" content="{{ tituloSeo or title }}">
+<meta name="twitter:description" content="{{ description or site.description }}">
+<meta property="og:site_name" content="Mindra">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:description" content="{{ description or site.description }}">
 <meta property="og:url" content="{{ site.url }}/blog{{ page.url }}">
-<meta property="og:type" content="{% if layout == 'post.njk' %}article{% else %}website{% endif %}">
+<meta property="og:type" content="{% if '/posts/' in page.url %}article{% else %}website{% endif %}">
 <meta property="og:image" content="{{ image or (site.url + '/assets/og-blog.png') }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{{ site.url }}/blog{{ page.url }}">
@@ -29,14 +35,16 @@ a:hover{text-decoration:underline}
 .nav-logo-img{height:28px;width:auto}
 .nav-logo-icon{width:28px;height:28px;background:var(--blue);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
 .nav-links{display:flex;align-items:center;gap:24px;list-style:none}
-.nav-links a{color:rgba(240,244,255,.7);font-size:14px;text-decoration:none;transition:color .2s}
+.nav-links a{color:rgba(240,244,255,.7);font-size:14px;white-space:nowrap;text-decoration:none;transition:color .2s}
 .nav-links a:hover{color:#fff;text-decoration:none}
 .nav-cta{background:var(--blue);color:#fff!important;padding:8px 20px;border-radius:8px;font-size:14px;font-weight:600;transition:background .2s}
 .nav-cta:hover{background:var(--blue-l)!important}
 .container{max-width:1100px;margin:0 auto;padding:0 24px}
 .container-narrow{max-width:720px;margin:0 auto;padding:0 24px}
 .cta-banner{background:linear-gradient(135deg,#0E4194,#1a5abf);border-radius:16px;padding:48px 40px;text-align:center;color:#fff;margin:60px 0}
-.cta-banner h2{font-size:28px;font-weight:700;margin-bottom:12px}
+.cta-banner h2{font-size:28px;font-weight:700;line-height:1.25;margin-bottom:12px}
+.container-narrow .cta-banner h2{margin:0 0 12px}
+.container-narrow .cta-banner p{color:#fff;margin:0 0 28px}
 .cta-banner p{opacity:.85;margin-bottom:28px;font-size:16px}
 .btn-primary{display:inline-block;background:#fff;color:var(--blue);padding:14px 32px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none!important;transition:transform .2s}
 .btn-primary:hover{transform:translateY(-2px)}
@@ -52,26 +60,30 @@ footer a:hover{color:#fff}
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.gtmId }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav class="nav">
-  <a href="{{ site.url }}" class="nav-logo"><img src="/assets/logo-branca.png" alt="Mindra" class="nav-logo-img"></a>
+  <a href="/" class="nav-logo"><img src="/assets/logo-branca.png" alt="Mindra" width="75" height="28" class="nav-logo-img"></a>
   <ul class="nav-links">
-    <li><a href="{{ site.url }}">Inicio</a></li>
-    <li><a href="{{ site.blogUrl }}/">Blog</a></li>
-    <li><a href="{{ site.url }}/#planos">Planos</a></li>
+    <li><a href="/">Início</a></li>
+    <li><a href="/software-nr-1/">Software NR-1</a></li>
+    <li><a href="/para-consultorias-sst/">Para consultorias</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/#planos">Planos</a></li>
     <li><a href="{{ site.appUrl }}/contratar" class="nav-cta">Criar conta</a></li>
   </ul>
 </nav>
 {{ content | safe }}
 <footer>
   <div class="footer-logo">mindra</div>
-  <p style="font-size:14px;max-width:480px;margin:0 auto">Plataforma SaaS para gestao de riscos psicossociais NR-1</p>
+  <p style="font-size:14px;max-width:480px;margin:0 auto">Software para avaliar riscos psicossociais e organizar a NR-1</p>
   <div class="footer-links">
-    <a href="{{ site.url }}">Site</a>
-    <a href="{{ site.blogUrl }}/">Blog</a>
-    <a href="{{ site.url }}/#planos">Planos</a>
-    <a href="{{ site.appUrl }}/contratar">Contratar</a>
+    <a href="/software-nr-1/">Software NR-1</a>
+    <a href="/para-consultorias-sst/">Para consultorias</a>
+    <a href="/empresas">Para empresas</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#planos">Planos</a>
+    <a href="/politica-de-privacidade">Privacidade</a>
     <a href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a>
   </div>
-  <p style="font-size:13px;margin-top:24px">2025 Mindra. Todos os direitos reservados.</p>
+  <p style="font-size:13px;margin-top:24px">© 2026 Mindra</p>
 </footer>
 </body>
 </html>
