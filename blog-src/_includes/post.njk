@@ -3,11 +3,19 @@ layout: base.njk
 ---
 {% block head %}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"{{ title }}","description":"{{ description }}",
-"datePublished":"{{ date | dateISO }}","dateModified":"{{ date | dateISO }}",
-"author":{"@type":"Organization","name":"Mindra","url":"{{ site.url }}"},
-"publisher":{"@type":"Organization","name":"Mindra","url":"{{ site.url }}"},
-"mainEntityOfPage":{"@type":"WebPage","@id":"{{ site.url }}/blog{{ page.url }}"}}
+{"@context":"https://schema.org","@graph":[
+{"@type":"BlogPosting","headline":{{ title | dump | safe }},"description":{{ description | dump | safe }},
+"datePublished":"{{ date | dateISO }}","dateModified":"{{ (atualizado or date) | dateISO }}","inLanguage":"pt-BR",
+"image":"{{ image or (site.url + '/assets/og-blog.png') }}",
+"author":{% if autor %}{"@type":"Person","name":{{ autor | dump | safe }}{% if autorUrl %},"url":"{{ autorUrl }}"{% endif %}}{% else %}{"@type":"Organization","@id":"{{ site.url }}/#org","name":"Mindra","url":"{{ site.url }}/"}{% endif %},
+"publisher":{"@type":"Organization","@id":"{{ site.url }}/#org","name":"Mindra","url":"{{ site.url }}/","logo":{"@type":"ImageObject","url":"{{ site.url }}/assets/logo-azul.png"}},
+"mainEntityOfPage":"{{ site.url }}/blog{{ page.url }}"},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Mindra","item":"{{ site.url }}/"},
+{"@type":"ListItem","position":2,"name":"Blog","item":"{{ site.blogUrl }}/"},
+{"@type":"ListItem","position":3,"name":{{ title | dump | safe }},"item":"{{ site.url }}/blog{{ page.url }}"}]}{% if faq %},
+{"@type":"FAQPage","mainEntity":[{% for i in faq %}{"@type":"Question","name":{{ i.p | dump | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ i.r | dump | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}{% endif %}
+]}
 </script>
 <style>
 .post-hero{background:linear-gradient(180deg,#060D1F,#0E4194);padding:80px 24px 60px;color:#fff;text-align:center}
@@ -16,7 +24,7 @@ layout: base.njk
 .post-meta{color:rgba(255,255,255,.6);font-size:14px}
 .breadcrumb{padding:16px 24px;font-size:13px;color:#6b7280}
 .breadcrumb a{color:var(--blue);text-decoration:none}
-.post-body{padding:48px 0 60px}
+.post-body{padding-top:48px;padding-bottom:60px}
 .post-body h2{font-size:26px;font-weight:700;margin:40px 0 16px;line-height:1.3}
 .post-body h3{font-size:20px;font-weight:600;margin:28px 0 12px}
 .post-body p{margin:0 0 20px;color:#374151;font-size:17px;line-height:1.8}
@@ -24,25 +32,49 @@ layout: base.njk
 .post-body li{margin-bottom:8px}
 .post-body strong{color:#111}
 .post-body blockquote{border-left:4px solid var(--blue);padding:16px 20px;background:#f0f4ff;border-radius:0 8px 8px 0;margin:24px 0;font-style:italic;color:#374151}
+.post-body table{width:100%;border-collapse:collapse;margin:0 0 28px;font-size:15px;line-height:1.55;display:block;overflow-x:auto}
+.post-body th,.post-body td{border:1px solid #e5e7eb;padding:10px 12px;text-align:left;vertical-align:top;color:#374151;min-width:120px}
+.post-body th{background:#f0f4ff;color:#111}
+.resposta{background:#f0f4ff;border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:20px 22px;margin:0 0 32px}
+.post-body .resposta p{margin:0;color:#111}
+.post-body .resposta .rot{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:6px}
+.relacionados{border-top:1px solid #e5e7eb;margin-top:48px;padding-top:28px}
+.relacionados h2{font-size:20px;margin:0 0 14px}
+.relacionados li{list-style:none;margin:0 0 10px -24px}
+@media(max-width:640px){.post-hero{padding:56px 24px 44px}.post-body table{font-size:14px}.post-body th,.post-body td{min-width:88px;padding:8px}}
 .post-body hr{border:none;border-top:1px solid #e5e7eb;margin:40px 0}
 </style>
 {% endblock %}
 {% block content %}
 <div class="breadcrumb container">
-  <a href="{{ site.url }}">Inicio</a> &rsaquo; <a href="{{ site.blogUrl }}/">Blog</a> &rsaquo; {{ title }}
+  <a href="/">Início</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; {{ title }}
 </div>
 <div class="post-hero">
   {% if category %}<span class="post-category">{{ category }}</span>{% endif %}
   <h1>{{ title }}</h1>
-  <div class="post-meta">{{ date | formatDate }} &bull; {{ site.author }}</div>
+  <div class="post-meta">{% if atualizado %}Atualizado em {{ atualizado | formatDate }}{% else %}Publicado em {{ date | formatDate }}{% endif %} &bull; {{ autor or site.author }}{% if revisor %} &bull; Revisão técnica: {{ revisor }}{% endif %}</div>
 </div>
 <div class="container-narrow post-body">
+  {% if resposta %}<div class="resposta"><p class="rot">Resposta curta</p><p>{{ resposta }}</p></div>{% endif %}
   {{ content | safe }}
+  {% if faq %}<section class="faq"><h2>Perguntas frequentes</h2>
+  {% for i in faq %}<h3>{{ i.p }}</h3>
+  <p>{{ i.r }}</p>
+  {% endfor %}</section>{% endif %}
   <div class="cta-banner">
-    <h2>Implemente a NR-1 na sua empresa</h2>
-    <p>A Mindra automatiza questionarios, laudos e relatorios para consultores SST e RH.</p>
-    <a href="{{ site.appUrl }}/contratar?plano=essencial" class="btn-primary">Comecar agora</a>
-    <a href="https://wa.me/{{ site.whatsapp }}" class="btn-wa">WhatsApp</a>
+    <h2>{{ ctaTitulo or "Conheça a Mindra" }}</h2>
+    <p>{{ ctaTexto or "Software para avaliar riscos psicossociais e organizar a NR-1." }}</p>
+    <a href="{{ ctaUrl or '/software-nr-1/' }}" class="btn-primary">{{ ctaRotulo or "Conhecer a plataforma" }}</a>
   </div>
+  {% if relacionados %}
+  <nav class="relacionados" aria-label="Leia também">
+    <h2>Leia também</h2>
+    <ul>
+    {% for slug in relacionados %}{% for p in collections.posts %}{% if p.url == '/posts/' + slug + '/' %}
+      <li><a href="/blog{{ p.url }}">{{ p.data.title }}</a></li>
+    {% endif %}{% endfor %}{% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
 </div>
 {% endblock %}
